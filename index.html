@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>Royal Chess - Shaxmat arenasi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<nav class="topbar">
+  <button class="brand" id="brand" aria-label="Bosh sahifa">
+    <span class="brand-mark">♛</span>
+    <span>ROYAL <b>CHESS</b></span>
+  </button>
+  <div class="nav-actions">
+    <button class="coin-pill" id="shopButton" aria-label="Do'kon">
+      <span class="coin">C</span>
+      <strong id="coinCount">0</strong>
+      <span class="plus">+</span>
+    </button>
+    <button class="avatar" id="profileButton" aria-label="Profil">A</button>
+  </div>
+</nav>
+
+<main>
+  <section id="menu" class="landing">
+    <div class="hero">
+      <div class="eyebrow"><span></span> Haqiqiy shaxmat tajribasi</div>
+      <h1>Harakatni <em>siz</em> qiling.</h1>
+      <p>Shaxmat arenasi — shaxmat va shashkani premium uslubda o‘ynang, darajangizni ko‘tarib, mukofotlarni yig‘ing.</p>
+
+      <div class="profile-card">
+        <div class="level-ring">
+          <svg viewBox="0 0 70 70" aria-hidden="true">
+            <circle cx="35" cy="35" r="30"></circle>
+            <circle id="levelProgress" cx="35" cy="35" r="30"></circle>
+          </svg>
+          <strong id="levelNumber">1</strong>
+        </div>
+        <div class="profile-copy">
+          <span>Sizning darajangiz</span>
+          <b id="levelName">Boshlovchi</b>
+          <div class="xp-track"><i id="xpBar"></i></div>
+        </div>
+        <div class="profile-xp"><strong id="xpText">0</strong><span>XP</span></div>
+      </div>
+    </div>
+
+    <div class="play-panel">
+      <div class="panel-head">
+        <div>
+          <span>O‘yin sozlamalari</span>
+          <h2>O‘ynashni tanlang</h2>
+        </div>
+        <div class="online"><i></i> 1 248 onlayn</div>
+      </div>
+
+      <label class="field"><span>O‘yin turi</span>
+        <select id="type"><option value="chess">♟ &nbsp; Shaxmat</option><option value="checkers">● &nbsp; Shashka</option></select>
+      </label>
+
+      <label class="field"><span>Bot darajasi</span>
+        <select id="level"><option value="1">Oson</option><option value="2" selected>O‘rta</option><option value="3">Qiyin</option></select>
+      </label>
+
+      <button class="primary-button" id="bot"><span>Bot bilan o‘ynash</span><b>→</b></button>
+
+      <div class="mode-grid">
+        <button id="local"><span class="mode-icon">♟</span><span><b>Jamoaviy o‘yin</b><small>Bitta qurilmada 2 kishi</small></span></button>
+        <button id="create"><span class="mode-icon">⌁</span><span><b>Onlayn xona</b><small>Do‘st bilan o‘ynash</small></span></button>
+      </div>
+
+      <div class="join-row">
+        <input id="key" placeholder="XONA KALITI" maxlength="6" autocomplete="off">
+        <button id="join">Kirish</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="game" class="game-shell" hidden>
+    <div class="game-top">
+      <button id="back" class="icon-button" aria-label="Menyuga qaytish">←</button>
+      <div class="game-status">
+        <span>HOZIRGI O‘YIN</span>
+        <p id="status" aria-live="polite"></p>
+      </div>
+      <button class="icon-button" id="profileButtonGame" aria-label="Profil">A</button>
+    </div>
+    <p id="room" class="room-code" hidden>Xona kaliti: <b id="code"></b> <button id="copy">Nusxalash</button></p>
+    <div class="board-wrap"><div id="board"></div></div>
+    <div class="game-actions">
+      <button id="again">Qayta boshlash</button>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="shopModal" hidden>
+  <section class="modal shop-modal">
+    <button class="modal-close" data-close="shopModal">×</button>
+    <div class="modal-heading">
+      <span>ROYAL MARKET</span>
+      <h2>Premium do‘kon</h2>
+    </div>
+    <div class="shop-balance"><span class="coin">C</span><strong id="shopCoins">0</strong></div>
+    <div class="theme-grid" id="themeGrid"></div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="resultModal" hidden>
+  <section class="modal result-modal">
+    <div class="result-icon" id="resultIcon">♛</div>
+    <span class="result-kicker" id="resultKicker">O‘yin tugadi</span>
+    <h2 id="resultTitle">G‘alaba!</h2>
+    <p id="resultText">Ajoyib o‘yin. Mukofotingiz qo‘shildi.</p>
+    <div class="reward-row">
+      <div><span>Daraja</span><strong id="resultLevel">1</strong></div>
+      <div><span>XP</span><strong id="rewardXp">+0</strong></div>
+      <div><span>Tanga</span><strong id="rewardCoins">+0</strong></div>
+    </div>
+    <div class="reward-progress"><i id="rewardBar"></i></div>
+    <button class="primary-button" id="continueButton"><span>Davom etish</span><b>→</b></button>
+  </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
